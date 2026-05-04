@@ -1,0 +1,181 @@
+:root {
+    --primary-color: #4f46e5;
+    --primary-hover: #4338ca;
+    --primary-soft: #e0e7ff;
+    --secondary-color: #64748b;
+    --bg-mesh: #f8fafc;
+    --text-main: #1e293b;
+    --chat-bg: #fdfdfd;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-main);
+    background-color: var(--bg-mesh);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Typography & Utilities */
+.fw-medium { font-weight: 500; }
+.fw-semibold { font-weight: 600; }
+.text-gradient {
+    background: linear-gradient(135deg, var(--primary-color), #ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.bg-primary-soft { background-color: var(--primary-soft); }
+.text-primary { color: var(--primary-color) !important; }
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    border-color: var(--primary-hover);
+}
+.transition-all { transition: all 0.2s ease; }
+
+/* Custom Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+.custom-scrollbar:hover::-webkit-scrollbar-thumb {
+    background: #94a3b8;
+}
+
+/* Backgrounds & Glassmorphism */
+.bg-light-mesh {
+    background-color: #f8fafc;
+    background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+.glass-panel {
+    background: rgba(255, 255, 255, 0.7) !important;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+.glass-header {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(8px);
+}
+.glass-footer {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+}
+
+/* Avatars & Icons */
+.avatar-circle {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+}
+.avatar-sm {
+    width: 36px;
+    height: 36px;
+}
+.btn-icon {
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+.status-dot {
+    width: 8px;
+    height: 8px;
+    display: inline-block;
+}
+
+/* Chat Layout & Bubbles */
+.chat-panel {
+    background-color: var(--chat-bg);
+}
+.message-wrapper {
+    animation: fadeInUp 0.3s ease forwards;
+}
+.message-bubble {
+    max-width: 85%;
+    line-height: 1.5;
+    font-size: 0.95rem;
+}
+.rounded-top-left-0 { border-top-left-radius: 0 !important; }
+.rounded-top-right-0 { border-top-right-radius: 0 !important; }
+
+/* AI Message */
+.ai-message .message-bubble {
+    background-color: #ffffff;
+}
+
+/* User Message */
+.user-message {
+    display: flex;
+    justify-content: flex-end;
+}
+.user-message .message-content {
+    align-items: flex-end;
+    display: flex;
+    flex-direction: column;
+}
+.user-message .message-bubble {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+    color: white;
+    border: none !important;
+}
+
+.time-stamp {
+    font-size: 0.75rem;
+}
+
+/* Input Group Focus State */
+.focus-ring-wrapper:focus-within {
+    box-shadow: 0 0 0 0.25rem rgba(79, 70, 229, 0.25) !important;
+    border-color: #818cf8 !important;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Typing Indicator */
+.typing-indicator {
+    display: flex;
+    gap: 4px;
+    padding: 8px 12px;
+    align-items: center;
+}
+.typing-dot {
+    width: 6px;
+    height: 6px;
+    background-color: var(--secondary-color);
+    border-radius: 50%;
+    animation: typing 1.4s infinite ease-in-out both;
+}
+.typing-dot:nth-child(1) { animation-delay: -0.32s; }
+.typing-dot:nth-child(2) { animation-delay: -0.16s; }
+@keyframes typing {
+    0%, 80%, 100% { transform: scale(0); }
+    40% { transform: scale(1); }
+}
+
+/* Disable button style */
+.btn-primary:disabled {
+    background-color: #a5b4fc;
+    border-color: #a5b4fc;
+    cursor: not-allowed;
+}
